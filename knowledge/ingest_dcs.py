@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 Lekhana Kalyan Raj
-"""Import the Digital Corpus of Sanskrit as stage-level ground truth (Layer 2 of EVAL-STRATEGY).
+"""Import the Digital Corpus of Sanskrit as stage-level ground truth.
 
 DCS gives us what we cannot honestly write ourselves: 744,757 lines / 5.46M words of Sanskrit whose
 analysis was verified by an annotator who is not us.  Twenty hand-made sentences cannot represent

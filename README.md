@@ -179,17 +179,7 @@ gold/        hand-checked sentences that must pass every stage
 tests/       209 unit and fixture tests
 ```
 
-Each directory has its own README. Design notes:
-
-| | |
-|---|---|
-| [AUDIT.md](AUDIT.md) | six defects found by reading the code against Pāṇini rather than against a benchmark |
-| [COVERAGE.md](COVERAGE.md) | which sūtras are implemented, which are not, and related published work |
-| [STRUCTURAL-DISAMBIGUATION.md](STRUCTURAL-DISAMBIGUATION.md) | a design proposed, measured and rejected; the original reasoning kept unedited |
-| [VOICE.md](VOICE.md) | translation policy — what the English may not do to the Sanskrit |
-| [SPEC.md](SPEC.md) | the original Phase-0 spike spec |
-
-Those are dated snapshots; current accuracy is the table above.
+Each directory has its own README.
 
 ---
 

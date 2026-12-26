@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 Lekhana Kalyan Raj
-"""VOICE.md constraints, exercised without an LLM.
+"""Translation-policy constraints, exercised without an LLM.
 
 The whole point of expressing the policy as prohibitions is that prohibitions are testable. These
 run on plain strings against a real ParseResult, so the measurement layer is verifiable even when
@@ -79,7 +79,7 @@ def test_plain_rendering_carries_no_violations(simple):
 
 
 # ── the eval must not penalise the behaviour the policy demands ──────────────────────────────────
-# VOICE.md §4.2 requires keeping the Sanskrit where English has no equivalent, so a faithful
+# Policy rule 2 (agents/explainer.py) requires keeping the Sanskrit where English has no equivalent, so a faithful
 # translation contains `ātman`, `kṣara`, `brahman`. An ASCII-only tokenizer split those mid-word
 # (`ātman` -> `tman`) and flagged the CORRECT translation as ungrounded — the same defect as the
 # cosine metric this eval replaced, which also scored the domesticated version highest.

@@ -7,7 +7,7 @@
 
 The LLM only phrases and checks; it never does grammar (deterministic) or invents facts
 (grounded in the dictionary + retrieved passages). Orchestration is plain Python — the flow is a
-fixed pipeline, not autonomous agents (see ARCHITECTURE.md).
+fixed pipeline, not autonomous agents.
 """
 from __future__ import annotations
 

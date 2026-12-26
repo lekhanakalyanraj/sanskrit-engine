@@ -3,7 +3,7 @@
 Hand-verified expected output of the deterministic core — the backbone for **golden tests**
 (structure), **LLM evals** (meaning), and **regression** snapshots.
 
-Licensed **CC-BY-SA-4.0**: an open community asset that stays open (see PRD §11).
+Licensed **CC-BY-SA-4.0**: an open community asset that stays open.
 
 ## What's asserted (and what isn't)
 
@@ -22,7 +22,7 @@ gold data.
   (proper nouns like राम, `muni`, `paśyati`) — regression protection for the Vidyut migration.
 - `domains.yaml` — **mathematics · philosophy · poetry · medicine**. Grammatically simple but
   domain-specific vocabulary (`śūnya`=zero, `ātman`=self, `kāvya`=poetry, `auṣadha`=medicine),
-  encoding the product principle that Sanskrit expresses far more than religion (PRD §5) as a
+  encoding the product principle that Sanskrit expresses far more than religion as a
   CI-enforced test. Real classical *verse* is more complex than the current core handles — these
   stay simple on purpose; the point is domain breadth of vocabulary, not syntactic difficulty.
 

@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 Lekhana Kalyan Raj
-"""Phase A — is adjacent-token agreement a usable signal? (STRUCTURAL-DISAMBIGUATION.md §6)
+"""Phase A — is adjacent-token agreement a usable signal?
 
     python -m evals.agreement_signal
 

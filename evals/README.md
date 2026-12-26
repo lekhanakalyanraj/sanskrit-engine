@@ -2,7 +2,7 @@
 
 The deterministic core is covered by exact golden tests. The *LLM* layer can't be asserted the
 same way, so it gets **measurement** (this folder) plus **adversarial tests**
-(`tests/test_verifier_redteam.py`). Together they close PLAN.md's Phase-3 exit gate.
+(`tests/test_verifier_redteam.py`). Together they gate the LLM layer.
 
 ## Faithfulness eval
 

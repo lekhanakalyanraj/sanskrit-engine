@@ -1,6 +1,6 @@
 # Knowledge & retrieval layer (Stage 3)
 
-The "meaning is retrieved" half of the architecture. Two stores, per ARCHITECTURE.md:
+The "meaning is retrieved" half of the architecture. Two stores:
 
 - **Symbolic** (this, now) — exact dictionary lookup by lemma. Deterministic, no ML. SQLite.
 - **Vector** (next) — semantic retrieval of commentary/translations for the deeper *essence*
@@ -35,7 +35,7 @@ split into an SLP1-keyed TSV — far less parsing. (The Cologne server `pycdsl` 
 from the build environment; GitHub-raw is.)
 
 **Licensing:** MW text is public domain; the Cologne digitization layer is CC-BY-SA-4.0 — both
-compatible with this project's open, non-commercial stance (PRD §11). **Attribute the Cologne
+compatible with this project's open, non-commercial stance. **Attribute the Cologne
 Digital Sanskrit Dictionaries and `sanskrit-lexicon/MWS`.**
 
 **Known rough edges (future polish, not blocking):** MW glosses retain scholarly abbreviations

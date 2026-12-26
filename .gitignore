@@ -38,10 +38,14 @@ knowledge/llm_sense.json
 knowledge/valency.json
 llm-sense-bundle.zip
 llm-sense-bundle/llm_sense.json
-EVAL-STRATEGY.md
 
-# Working notes — kept private; the publishable parts live in AUDIT.md
+# Working notes — kept private
 EVAL-STRATEGY.md
+AUDIT.md
+COVERAGE.md
+SPEC.md
+STRUCTURAL-DISAMBIGUATION.md
+VOICE.md
 
 # Generated / downloaded lexicon data (every ingest rebuilds these from source)
 knowledge/ap90.tsv

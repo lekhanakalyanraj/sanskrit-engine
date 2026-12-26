@@ -1,18 +1,18 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 Lekhana Kalyan Raj
-"""Faithfulness — translations scored against the VOICE policy, not against a reference gloss.
+"""Faithfulness — translations scored against the translation policy, not against a reference gloss.
 
     python -m evals.faithfulness              # all gold sentences (needs a live LLM)
     python -m evals.faithfulness --limit 5
 
 **What changed and why.** This eval used to score cosine similarity against the gold `gloss_en`.
 That metric rated "The sage speaks the truth" at 1.000 and rated a layered, undomesticated reading
-lower — it was optimising for the milked-out translation VOICE.md exists to prevent. Worse, the
+lower — it was optimising for the milked-out translation the policy exists to prevent. Worse, the
 premise was wrong: treating one terse English gloss as ground truth reinstates exactly the habit
 that produced the history of confident Sanskrit mistranslation. There is no single correct English
 for a Sanskrit line, so the reference had to go, not be improved.
 
-What replaces it is a **constraint pass-rate**: VOICE.md's prohibitions, applied mechanically (see
+What replaces it is a **constraint pass-rate**: the prohibitions in the translation policy in agents/explainer.py, applied mechanically (see
 `evals.policy`). A translation is not scored on how close it lands to one person's wording; it is
 scored on whether it intervened — collapsed a technical term, resolved an open duality, padded,
 imposed a devotional frame, dropped the question mark, asserted something no sense supports.
@@ -94,12 +94,12 @@ def report(rows: list[dict]) -> int:
     for r in scored:
         for v in r["violations"]:
             per_rule[v.rule] += 1
-    print("\nviolations by VOICE constraint:")
+    print("\nviolations by policy rule:")
     for rule in RULES:
         mark = "·" if not per_rule[rule] else "✗"
         print(f"  {mark} {rule:34s} {per_rule[rule]}")
 
-    # a violation delivered at high confidence is the worst case (EVAL-STRATEGY Layer 4)
+    # a violation delivered at high confidence is the worst case
     loud = [r for r in scored if r["violations"] and r["confidence"] == "high"]
     if loud:
         print(f"\n⚠ {len(loud)} HIGH-CONFIDENCE violations — confidently wrong is the failure mode:")

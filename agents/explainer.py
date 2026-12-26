@@ -27,7 +27,7 @@ class Explanation(BaseModel):
     reading: str = Field(description="One plain-English sentence: who does what to whom, and by what means.")
 
 
-# The translation policy (VOICE.md). Framed as prohibitions on purpose: a milked-out translation
+# The translation policy. Framed as prohibitions on purpose: a milked-out translation
 # is the result of INTERVENING — turning identification into metaphor, resolving tensions the
 # source leaves open, flattening distinct technical terms, shrinking scale for the reader. Banning
 # the interventions is truer to the text, and far more reliable for a small model than a positive
@@ -145,7 +145,7 @@ def _grammar(token) -> str:
 
     The grounding used to carry only lemma, role and senses — so `gacchati` ("he goes") and
     `gacchatu` ("let him go") reached the model identically, and it had to guess the mood. Sanskrit
-    also has a DUAL, which English has no form for: VOICE.md forbids collapsing what the source
+    also has a DUAL, which English has no form for: the policy forbids collapsing what the source
     distinguishes, and the model cannot preserve a distinction it was never shown.
     """
     if not token.analysis:

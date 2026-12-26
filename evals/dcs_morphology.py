@@ -9,7 +9,7 @@ segmenter's output. Feeding our segmentation in would fold stage-2 errors into a
 we would not be able to tell which link had failed — the exact defect this whole eval layer exists
 to remove.
 
-What this measured (see EVAL-STRATEGY.md for the figures): the **lexicon is not the bottleneck** —
+What this measured: the **lexicon is not the bottleneck** —
 oracle sits at ~95% and not one token was unanalysable. The gap is entirely in selection, and for
 gender there is no selection to speak of: `disambiguate.select` reasons about CASE only, then takes
 the first candidate matching pos+case, so gender falls out of candidate ORDER. `sTAnAnAm` offers

@@ -214,7 +214,7 @@ def select(candidate_lists: list[list[Analysis]]) -> list[Analysis]:
     #    58% of real sentences carry more than one nominative, so most ambiguous nominals in a
     #    verbed clause are genuinely nominative (predicate nominatives, coordinated agents,
     #    apposition). Neither "one karma, rest nominative" nor "one kartā, rest karma" is a rule of
-    #    Sanskrit; the deciding signal is the VERB'S VALENCY, not a default. See BACKLOG.
+    #    Sanskrit; the deciding signal is the VERB'S VALENCY, not a default.
     #    HOW MANY OBJECTS? Until now this was hardcoded to one, which is not a rule of Sanskrit —
     #    1.4.51 akathitaṃ ca licenses as many karmas as there are unassigned participants, and the
     #    vārttika on it names the dvikarmaka roots outright. The count is a property of the VERB.

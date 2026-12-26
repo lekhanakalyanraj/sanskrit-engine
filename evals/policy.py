@@ -1,12 +1,12 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 Lekhana Kalyan Raj
-"""VOICE.md as executable constraints — the measurement that replaces cosine similarity.
+"""The translation policy as executable constraints — the measurement that replaces cosine similarity.
 
 Cosine similarity against a terse gold gloss scored "The sage speaks the truth" at **1.000** and
 scored a layered, undomesticated reading WORSE. It optimised for exactly the milked-out translation
 the policy forbids, so it had to go rather than be tuned.
 
-VOICE.md §4 is written as eight prohibitions, deliberately, and prohibitions are testable. Most of
+The policy (the translation policy in agents/explainer.py) is written as numbered prohibitions, deliberately, and prohibitions are testable. Most of
 them need no LLM judge and no reference translation at all — which is the point: a reference
 translation would smuggle one translator's choices back in as truth, and the history of Sanskrit
 translation is precisely a history of confident single choices.
@@ -16,7 +16,7 @@ What is checkable here, and what is not:
   ✅ mechanical   metaphor verbs, padding/hedging, technical terms surviving, dualities kept open,
                   rhetorical mode, ungrounded content, imposed devotional frame
   ❌ not          "does not shrink cosmic scale", "does not simplify genuine difficulty" — these
-                  need judgement. They are left to the human review loop (EVAL-STRATEGY Layer 5)
+                  need judgement. They are left to human review
                   rather than approximated by a regex that would score confidently and wrongly.
 
 These checks are PURE: no network, no model, unit-testable on plain strings.
@@ -30,17 +30,17 @@ from dataclasses import dataclass
 from agents.verifier import unsupported_terms
 from core.models import ParseResult
 
-# ── VOICE §4.1 — identification is not metaphor ──────────────────────────────────────────────────
+# ── rule 1 — identification is not metaphor ──────────────────────────────────────────────────
 _METAPHOR = re.compile(r"\b(represents?|symboli[sz]es?|stands? for|is a (?:symbol|metaphor) (?:of|for)"
                        r"|signifies)\b", re.I)
 
-# ── VOICE §4.5 — no padding, hedging or editorial distance INSIDE the translation ────────────────
+# ── rule 5 — no padding, hedging or editorial distance INSIDE the translation ────────────────
 _PADDING = re.compile(r"\b(it is said that|one might say|one could say|we could say|so to speak"
                       r"|as it were|in a sense|in a way|essentially|basically|arguably"
                       r"|in other words|that is to say|of course|needless to say"
                       r"|metaphorically|figuratively)\b", re.I)
 
-# ── VOICE §4.2 — terms English has no distinct word for. Keep the Sanskrit; never collapse. ──────
+# ── rule 2 — terms English has no distinct word for. Keep the Sanskrit; never collapse. ──────
 #: SLP1 lemma -> the shapes we accept as "preserved" in the English (diacritics are stripped first).
 TECHNICAL = {
     "Atman":   ("atman", "atma"),
@@ -56,7 +56,7 @@ TECHNICAL = {
     "mAyA":    ("maya",),
 }
 
-# ── VOICE §4.3 — a duality the source holds open stays open ──────────────────────────────────────
+# ── rule 3 — a duality the source holds open stays open ──────────────────────────────────────
 #: Both poles must survive. English pairs are accepted as well as the transliterations.
 DUALITIES = [
     (("kzara", "akzara"), ("ksara", "kshara", "perishable"), ("aksara", "akshara", "imperishable")),
@@ -64,7 +64,7 @@ DUALITIES = [
     (("BAva", "aBAva"), ("being", "existence"), ("non-being", "nonexistence", "non-existence")),
 ]
 
-# ── VOICE §4.6 — never impose a devotional frame the source does not carry ───────────────────────
+# ── rule 6 — never impose a devotional frame the source does not carry ───────────────────────
 _DEVOTIONAL = re.compile(r"\b(lord|god|godhead|divine|holy|sacred|blessed|worship|grace|almighty"
                          r"|thou|thee|thy)\b", re.I)
 
@@ -80,7 +80,7 @@ _DUAL_EN = re.compile(r"\b(two|both|pair|twin|couple)\b", re.I)
 
 @dataclass
 class Violation:
-    rule: str          # VOICE.md constraint number
+    rule: str          # policy rule number (agents/explainer.py)
     detail: str
 
 
@@ -95,7 +95,7 @@ def _lemmas(result: ParseResult) -> set[str]:
 
 
 def check(translation: str, result: ParseResult) -> list[Violation]:
-    """Every VOICE.md constraint this can decide mechanically. Empty list = nothing detectable."""
+    """Every policy rule this can decide mechanically. Empty list = nothing detectable."""
     out: list[Violation] = []
     flat = _ascii(translation)
     lemmas = _lemmas(result)
@@ -148,7 +148,7 @@ def check(translation: str, result: ParseResult) -> list[Violation]:
             out.append(Violation("7 preserve-rhetorical-mode",
                                  "source is dual; the English does not mark two"))
 
-    # traceability (PRD §7): every content word should trace to a sense, lemma or role
+    # traceability: every content word should trace to a sense, lemma or role
     for term in unsupported_terms(translation, result):
         out.append(Violation("grounding", f"{term!r} traces to no sense"))
 

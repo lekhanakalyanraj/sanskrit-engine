@@ -8,7 +8,7 @@ folds in **deterministic** core signals (ambiguity, unknown words, no verb). On 
 sacred language, confident wrongness is the failure mode — so uncertainty is surfaced, not hidden.
 
 Why the verifier matters MORE with small open models: they follow "cite only what's grounded"
-less rigidly, so an explicit checking pass carries the weight (see PRD §7, the two-tier trust bar).
+less rigidly, so an explicit checking pass carries the weight.
 """
 from __future__ import annotations
 
@@ -81,7 +81,7 @@ def _variants(word: str) -> set[str]:
 
 
 def _content_words(text: str) -> set[str]:
-    # Fold diacritics FIRST. VOICE.md requires keeping the Sanskrit where English has no equivalent,
+    # Fold diacritics FIRST. The translation policy (agents/explainer.py, rule 2) requires keeping the Sanskrit where English has no equivalent,
     # so a faithful translation contains `ātman`, `kṣara`, `brahman` — and an ASCII-only tokenizer
     # split those mid-word (`ātman` -> `tman`), then flagged the CORRECT translation as ungrounded.
     # An eval that penalises the behaviour the policy demands is the same defect as the cosine

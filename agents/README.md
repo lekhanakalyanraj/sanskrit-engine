@@ -16,8 +16,7 @@ The LLM does **only** two things, both deliberately small:
 
 This is why the engine can use a small **open** model (Ollama, via `llm.py`) where a pure-LLM
 Sanskrit translator would hallucinate: the model isn't doing the hard part. The verifier carries
-extra weight precisely because small models follow "cite only what's grounded" less rigidly
-(PRD §7, two-tier trust).
+extra weight precisely because small models follow "cite only what's grounded" less rigidly.
 
 Orchestration is **plain Python** — the flow is a fixed pipeline, not autonomous agents.
 
